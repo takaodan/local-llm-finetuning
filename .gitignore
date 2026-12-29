@@ -1,0 +1,45 @@
+# Local environment
+.env*
+!.env.example
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pem
+*.key
+credentials*.json
+secrets.*
+
+# Private data and runs
+data/
+private/
+knowledge/
+portfolio/
+train/
+dev/
+holdout/
+experiments/
+outputs/
+runs/
+logs/
+wandb/
+*.jsonl*
+*.csv
+*.parquet
+*.arrow
+*.log
+*.pdf
+*.docx
+*.zip
+*.tar*
+*.gz
+
+# Model artifacts
+models/
+adapters/
+checkpoint*/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+*.ckpt

@@ -1,20 +1,30 @@
-# local-llm-finetuning
+# Gemma 4 E4B のファインチューニング実験
 
-Gemma 4 E4B にプロジェクトの知識を学習させると、ポートフォリオへの質問にどう答えるようになるかを調べる実験です。Colab で QLoRA を試し、同じ質問への回答を Gradio で比較する予定です。
+同じ質問への回答を並べて、追加学習と資料参照の効果を調べます。架空のサンプルで手順を確認できます。Gemma 4 E4B の実測結果はまだありません。
 
-**現在は実験設計の段階です。** 学習コード、デモ、実測結果はまだありません。
-
-| 比較条件 | 資料なし | 公開用資料あり |
+| 比較条件 | 資料なし | 公開資料あり |
 |---|---|---|
-| 学習前 | A | B |
-| 学習後 | C | D |
+| 学習前・アダプター無効 | A | B |
+| 学習後・アダプター有効 | C | D |
 
-A と C で学習した知識を引き出せるか、B と D で資料がある場合にも学習が役立つかを調べます。正答率と根拠のない主張を含む回答の割合を並べ、改善と悪化の両方を示します。記事解説の能力も別に測ります。
+C−A と D−B で追加学習の効果、B−A と D−C で資料の効果を比較します。学習と同じ質問、言い換え、未掲載情報、指定資料の読解は分けて扱います。
 
-## 進め方
+## GPUなしで試す
 
-1. [実験計画](docs/experiment-plan.md)で評価条件を確認し、学習前に最終評価問題を固定します。
-2. [データ管理手順](docs/data.md)に沿って、公開可能な事実と出典を非公開の作業先で整理します。
-3. [Colab の実行順](notebooks/README.md)に従い、小規模な試験から開始します。
+リポジトリのルートで実行します。テスト、集計、図の生成はPython標準ライブラリだけで動きます。
 
-本番の推論とサービス運用は local-llm-bots で管理します。このリポジトリには実験手順と公開可能な成果を置きます。
+```bash
+python3 -m unittest discover -s tests
+python3 -m scripts.score --input examples/synthetic_sample.json --out outputs/example
+python3 -m scripts.charts --input outputs/example/summary.json --out charts/examples
+python3 -m pip install 'gradio>=6,<7'
+python3 -m demo.app
+```
+
+## 実験の順番
+
+1. [実験計画](docs/experiment-plan.md)と[データ管理](docs/data.md)を確認し、承認済み学習データと開発問題を準備します。最終評価問題は学習環境に渡しません。
+2. [設定](configs/README.md)と[Colab](notebooks/README.md)で疎通を確認します。今回の初期値は学習率 1.5e-4、4 epoch、開発24問です。計画書の初期案から変更しています。
+3. [CLIと採点手順](scripts/README.md)で匿名採点票を確認し、[比較図](charts/README.md)と[デモ](demo/README.md)で結果を確認します。
+
+実験データ、採点票、ログ、モデル、配布前の図は非公開領域に保存してください。公開する場合は全回答、表示資料、メタデータを個別に確認します。

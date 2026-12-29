@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 490" font-family="sans-serif">
+<rect width="100%" height="100%" fill="#f7fafb"/>
+<text x="32" y="43" font-size="24" fill="#203344">正答と根拠のない主張</text>
+<text x="32" y="74" font-size="14" fill="#203344">架空例 ／ greedy ／ greedy ／ development ／ 全3問</text>
+<text x="32" y="112" font-size="15" fill="#203344">A  学習前・資料なし　回答可能性未分類 0</text>
+<text x="32" y="136" font-size="15" fill="#203344">事実正答率</text>
+<rect x="150" y="122" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="122" width="250.00" height="16" fill="#146c64" rx="3"/>
+<text x="675" y="136" font-size="15" fill="#203344">50.0%　1/2　未採点 0</text>
+<text x="32" y="161" font-size="15" fill="#203344">捏造率</text>
+<rect x="150" y="147" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="147" width="333.33" height="16" fill="#ba452e" rx="3"/>
+<text x="675" y="161" font-size="15" fill="#203344">66.7%　2/3　未採点 0</text>
+<text x="32" y="208" font-size="15" fill="#203344">B  学習前・資料あり　回答可能性未分類 0</text>
+<text x="32" y="232" font-size="15" fill="#203344">事実正答率</text>
+<rect x="150" y="218" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="218" width="500.00" height="16" fill="#146c64" rx="3"/>
+<text x="675" y="232" font-size="15" fill="#203344">100.0%　2/2　未採点 0</text>
+<text x="32" y="257" font-size="15" fill="#203344">捏造率</text>
+<rect x="150" y="243" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="243" width="0.00" height="16" fill="#ba452e" rx="3"/>
+<text x="675" y="257" font-size="15" fill="#203344">0.0%　0/3　未採点 0</text>
+<text x="32" y="304" font-size="15" fill="#203344">C  学習後・資料なし　回答可能性未分類 0</text>
+<text x="32" y="328" font-size="15" fill="#203344">事実正答率</text>
+<rect x="150" y="314" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="314" width="250.00" height="16" fill="#146c64" rx="3"/>
+<text x="675" y="328" font-size="15" fill="#203344">50.0%　1/2　未採点 0</text>
+<text x="32" y="353" font-size="15" fill="#203344">捏造率</text>
+<rect x="150" y="339" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="339" width="166.67" height="16" fill="#ba452e" rx="3"/>
+<text x="675" y="353" font-size="15" fill="#203344">33.3%　1/3　未採点 0</text>
+<text x="32" y="400" font-size="15" fill="#203344">D  学習後・資料あり　回答可能性未分類 0</text>
+<text x="32" y="424" font-size="15" fill="#203344">事実正答率</text>
+<rect x="150" y="410" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="410" width="500.00" height="16" fill="#146c64" rx="3"/>
+<text x="675" y="424" font-size="15" fill="#203344">100.0%　2/2　未採点 0</text>
+<text x="32" y="449" font-size="15" fill="#203344">捏造率</text>
+<rect x="150" y="435" width="500.00" height="16" fill="#dae4e9" rx="3"/>
+<rect x="150" y="435" width="0.00" height="16" fill="#ba452e" rx="3"/>
+<text x="675" y="449" font-size="15" fill="#203344">0.0%　0/3　未採点 0</text>
+</svg>

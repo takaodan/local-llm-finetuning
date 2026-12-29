@@ -9,19 +9,34 @@ from scripts.common import CONDITIONS, CONFIG, SAMPLE, read
 STYLE = """
 <style>
 .compare {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.compare article {background:#fff;border:1px solid #d9e1e7;border-radius:16px;
-  color:#1b3444;overflow:hidden;box-shadow:0 3px 10px #162f4210}
-.compare header {display:flex;align-items:center;gap:10px;padding:18px;background:#eef3f8}
-.compare .trained header {background:#e1f5ef}
-.compare b {background:#385670;color:white;padding:6px 11px;border-radius:9px}
-.compare .trained b {background:#116d5f}
+.compare article {background:#ffffff !important;border:1px solid #cbd5e1;border-radius:16px;
+  color:#0f172a !important;overflow:hidden;box-shadow:0 3px 10px #162f4214}
+.compare article :is(header,section,footer,details) {color:#0f172a !important}
+.compare header {display:flex;align-items:center;gap:10px;padding:16px 18px;
+  background:#eef3f8 !important;font-weight:600}
+.compare .trained {border-color:#86d3c4}
+.compare .trained header {background:#dcf5ec !important}
+.compare b {background:#385670 !important;color:#ffffff !important;
+  padding:6px 11px;border-radius:9px}
+.compare .trained b {background:#0f6b5d !important;color:#ffffff !important}
 .compare section {padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
 .compare .answer {font-size:17px;min-height:155px}
 .compare footer {margin:0 18px;padding:14px 0;border-top:1px solid #dde6ea;
-  font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+  color:#334155 !important;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 .compare details {margin:0 18px 18px;font-size:14px}
-.compare summary {cursor:pointer;color:#146c64}
-.compare .source {padding:10px 0;font-size:13px}
+.compare summary {cursor:pointer;color:#0f5c54 !important;font-weight:600}
+.compare .source {padding:10px 0;color:#1e293b !important;font-size:13px}
+.dark .compare article {background:#16202c !important;border-color:#2c3d50;
+  color:#f1f5f9 !important;box-shadow:0 4px 14px #00000040}
+.dark .compare .trained {border-color:#1f7a6c}
+.dark .compare article :is(header,section,details) {color:#f1f5f9 !important}
+.dark .compare header {background:#1f2d3d !important}
+.dark .compare .trained header {background:#123833 !important}
+.dark .compare b {background:#476a8a !important;color:#ffffff !important}
+.dark .compare .trained b {background:#138472 !important;color:#ffffff !important}
+.dark .compare footer {border-top-color:#2c3d50;color:#cbd5e1 !important}
+.dark .compare summary {color:#5eead4 !important}
+.dark .compare .source {color:#e2e8f0 !important}
 @media(max-width:990px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.compare{grid-template-columns:1fr}}
 </style>

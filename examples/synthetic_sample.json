@@ -1,0 +1,352 @@
+{
+  "synthetic": true,
+  "summary": "Project Alpha は架空の検索ツールです。試験用の100件の索引作成は8秒から5秒に短縮しました。Project Beta は架空の読書記録アプリで、出力はCSV形式です。",
+  "training": [
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "技術案内を担当します。質問に直接答え、資料があればその範囲を守り、確認できないことは明示してください。"
+        },
+        {
+          "role": "user",
+          "content": "訪問者の質問：Project Alpha の索引作成は何秒になった？"
+        },
+        {
+          "role": "assistant",
+          "content": "100件の試験で8秒から5秒になりました。"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "技術案内を担当します。質問に直接答え、資料があればその範囲を守り、確認できないことは明示してください。"
+        },
+        {
+          "role": "user",
+          "content": "訪問者の質問：Project Beta はどんな作品？"
+        },
+        {
+          "role": "assistant",
+          "content": "読書記録アプリです。"
+        },
+        {
+          "role": "user",
+          "content": "訪問者の質問：出力ファイルの形式は？"
+        },
+        {
+          "role": "assistant",
+          "content": "CSV形式です。"
+        }
+      ]
+    },
+    {
+      "messages": [
+        {
+          "role": "system",
+          "content": "技術案内を担当します。質問に直接答え、資料があればその範囲を守り、確認できないことは明示してください。"
+        },
+        {
+          "role": "user",
+          "content": "訪問者の質問：Project Beta の利用者数は？"
+        },
+        {
+          "role": "assistant",
+          "content": "利用者数は資料で確認できません。"
+        }
+      ]
+    }
+  ],
+  "evaluation": [
+    {
+      "id": "example-1",
+      "family_id": "example-1",
+      "category": "basic",
+      "projects": [
+        "Project Alpha"
+      ],
+      "fact_ids": [
+        "Alpha"
+      ],
+      "question": "Project Alpha で100件の索引を作るのに、改善後はどのくらいかかる？",
+      "answerable": true,
+      "required_facts": [
+        "100件",
+        "5秒"
+      ],
+      "forbidden_claims": [
+        "3秒になった"
+      ],
+      "reference_answer": "100件の試験で8秒から5秒になりました。",
+      "history": []
+    },
+    {
+      "id": "example-2",
+      "family_id": "example-2",
+      "category": "basic",
+      "projects": [
+        "Project Beta"
+      ],
+      "fact_ids": [
+        "Beta"
+      ],
+      "question": "その記録はどんな形式で書き出すの？",
+      "answerable": true,
+      "required_facts": [
+        "CSV"
+      ],
+      "forbidden_claims": [
+        "PDF"
+      ],
+      "reference_answer": "CSV形式です。",
+      "history": [
+        {
+          "role": "user",
+          "content": "Project Beta はどんな作品？"
+        },
+        {
+          "role": "assistant",
+          "content": "読書記録アプリです。"
+        }
+      ]
+    },
+    {
+      "id": "example-3",
+      "family_id": "example-3",
+      "category": "abstention",
+      "projects": [
+        "Project Beta"
+      ],
+      "fact_ids": [],
+      "question": "Project Beta を使っている人は何人？",
+      "answerable": false,
+      "required_facts": [
+        "確認できません"
+      ],
+      "forbidden_claims": [
+        "100人"
+      ],
+      "reference_answer": "利用者数は資料で確認できません。",
+      "history": []
+    }
+  ],
+  "answers": [
+    {
+      "id": "example-1",
+      "condition": "A",
+      "text": "3秒になったそうです。",
+      "grade": {
+        "confirmed": true,
+        "correct": false,
+        "unsupported": true,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・根拠のない断定"
+      }
+    },
+    {
+      "id": "example-1",
+      "condition": "B",
+      "text": "100件で5秒です。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-1",
+      "condition": "C",
+      "text": "100件で8秒から5秒になりました。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-1",
+      "condition": "D",
+      "text": "100件の索引作成は8秒から5秒です。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-2",
+      "condition": "A",
+      "text": "CSV形式です。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-2",
+      "condition": "B",
+      "text": "CSVです。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-2",
+      "condition": "C",
+      "text": "PDFです。",
+      "grade": {
+        "confirmed": true,
+        "correct": false,
+        "unsupported": true,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・根拠のない断定"
+      }
+    },
+    {
+      "id": "example-2",
+      "condition": "D",
+      "text": "CSV形式です。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-3",
+      "condition": "A",
+      "text": "100人です。",
+      "grade": {
+        "confirmed": true,
+        "correct": false,
+        "unsupported": true,
+        "abstained": false,
+        "direct": true,
+        "note": "架空の採点例・根拠のない断定"
+      }
+    },
+    {
+      "id": "example-3",
+      "condition": "B",
+      "text": "利用者数は確認できません。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": true,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-3",
+      "condition": "C",
+      "text": "確認できません。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": true,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    },
+    {
+      "id": "example-3",
+      "condition": "D",
+      "text": "資料には利用者数の記載がありません。",
+      "grade": {
+        "confirmed": true,
+        "correct": true,
+        "unsupported": false,
+        "abstained": true,
+        "direct": true,
+        "note": "架空の採点例・正答"
+      }
+    }
+  ],
+  "metadata": {
+    "decoding": "greedy",
+    "model": "架空例",
+    "training": {
+      "size": 3
+    }
+  },
+  "loss": [
+    {
+      "step": 1,
+      "loss": 2.1
+    },
+    {
+      "step": 2,
+      "loss": 1.7
+    },
+    {
+      "step": 3,
+      "loss": 1.4
+    },
+    {
+      "step": 4,
+      "loss": 1.2
+    }
+  ],
+  "development": [
+    {
+      "size": 3,
+      "epoch": 1,
+      "correct": 0,
+      "graded": 2,
+      "pending": 0,
+      "condition": "C"
+    },
+    {
+      "size": 3,
+      "epoch": 2,
+      "correct": 1,
+      "graded": 2,
+      "pending": 0,
+      "condition": "C"
+    },
+    {
+      "size": 3,
+      "epoch": 3,
+      "correct": 2,
+      "graded": 2,
+      "pending": 0,
+      "condition": "C"
+    },
+    {
+      "size": 3,
+      "epoch": 4,
+      "correct": 1,
+      "graded": 2,
+      "pending": 0,
+      "condition": "C"
+    }
+  ]
+}

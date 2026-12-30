@@ -1,0 +1,42 @@
+{
+  "model": "google/gemma-4-E4B-it",
+  "revision": "main",
+  "backend": "auto",
+  "system": "技術案内を担当します。質問に直接答え、資料があればその範囲を守り、確認できないことは明示してください。",
+  "seed": 42,
+  "load_in_4bit": true,
+  "r": 16,
+  "lora_alpha": 32,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "max_seq_length": 2048,
+  "training": {
+    "learning_rate": 0.00015,
+    "num_train_epochs": 5,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "lr_scheduler_type": "cosine",
+    "warmup_ratio": 0.05
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "enable_thinking": false
+  },
+  "variation": {
+    "temperature": 0.6,
+    "seeds": [
+      42,
+      73,
+      101
+    ]
+  },
+  "keep_epoch": 3
+}

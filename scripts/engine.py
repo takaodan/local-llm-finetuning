@@ -62,6 +62,19 @@ def elapsed(begin):
     )
 
 
+def training_options(cfg, config_class, size):
+    import inspect
+    import math
+
+    options = dict(cfg["training"])
+    # 比率引数を持たない版向けに単一GPUの更新数へ換算
+    if "warmup_ratio" in options and "warmup_ratio" not in inspect.signature(config_class).parameters:
+        batch = options["gradient_accumulation_steps"] * options["per_device_train_batch_size"]
+        updates = math.ceil(size / batch) * options["num_train_epochs"]
+        options["warmup_steps"] = math.ceil(updates * options.pop("warmup_ratio"))
+    return options
+
+
 def language_targets(model, names):
     import torch
 
@@ -281,9 +294,11 @@ class Engine:
         self.model.train()
         self.model.config.use_cache = False
         bf16 = torch.cuda.is_bf16_supported()
+        # スケジューラとウォームアップを含む学習設定の引き渡し
+        training = training_options(cfg, SFTConfig, len(rows))
         args = SFTConfig(
             output_dir=str(out),
-            **cfg["training"],
+            **training,
             seed=cfg["seed"],
             data_seed=cfg["seed"],
             bf16=bf16,
@@ -322,6 +337,18 @@ class Engine:
             train_dataset=Dataset.from_list(samples),
             data_collator=collate,
         )
+        if cfg.get("keep_epoch"):
+            from transformers import TrainerCallback
+
+            class KeepEpoch(TrainerCallback):
+                def on_epoch_end(self, args, state, control, **kwargs):
+                    if state.is_world_process_zero and abs(state.epoch - cfg["keep_epoch"]) < 1e-6:
+                        folder = out / f"epoch-{cfg['keep_epoch']}" / "adapter"
+                        kwargs["model"].save_pretrained(folder)
+                        write(folder / "experiment.json", cfg)
+                        write(folder / "epoch.json", {"epoch": state.epoch, "step": state.global_step})
+
+            trainer.add_callback(KeepEpoch())
         begin = start()
         result = trainer.train(resume_from_checkpoint=str(resume) if resume else None)
         stats = dict(

@@ -46,3 +46,5 @@ python3 -m scripts.score --input outputs/run01/results.json --grades outputs/rev
 summary.json の accuracy は回答可能問の採点済み分、unsupported と direct は全採点済み分、abstention は回答不能問の採点済み分、false_abstention は回答可能問の採点済み分が分母です。未分類は unknown_answerability、未測定は missing、未採点は pending に表示します。改善・悪化は回答可能かつ両条件採点済みの同一問題で数えます。文字数は未採点も含む生成済み本文が対象です。reviewed.json をデモで再生できます。
 
 question_comparison は条件別に、同一質問と paraphrase 群（指定がなければ development 群）の事実正答率、各分母・未採点数、後者から前者を引いた差を記録します。開発問題に言い換え以外を含めた場合、差は問題構成の影響も受けます。
+
+Trial 02 は scripts.trial02 で共通回答の照合・モデル別の採点票・上限到達数の比較・退避を行います。[比較ノート](../notebooks/trial02_compare.ipynb) から実行します。
